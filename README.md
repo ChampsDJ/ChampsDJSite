@@ -1,116 +1,76 @@
 # champsdj.com
 
-Website for Champs, DJ/producer out of Pittsburgh, PA. This is the
-**artist-facing sister site** to
-[champsentertainment.com](https://champsentertainment.com), which is
-the bookable-business site. See that repo's README for the full
-two-site split rationale; the short version: this site is about the
-music and the performer (mixes, releases, live sets, socials), the
-other site is about booking Champs Entertainment for weddings and
-events.
+Website for Champs, a DJ and producer from Pittsburgh, PA. This is the
+artist site: sets, releases, bio and club bookings. Weddings and private
+events live on [champsentertainment.com](https://www.champsentertainment.com/),
+so leave wedding search terms to that site.
 
-## Tech stack
+Plain HTML and CSS with a few lines of JavaScript for the hero video. No
+build step. Hosted on GitHub Pages (see `CNAME`).
 
-Plain HTML, CSS, and a few lines of vanilla JS. No build step, no
-framework, no package manager, no templating engine. Hosted on GitHub
-Pages (see `CNAME`).
-
-## Project structure
+## Structure
 
 ```
-/
-├── index.html          Single-page site: hero, Releases, Mixes, Book,
-│                        Socials, Friends (all one page, anchor-linked)
-├── 404.html             Custom error page (noindex)
-├── styles.css           Single site-wide stylesheet
-├── images/              Site images and logo
-├── videos/              Hero background video (not included in this
-│                        export — see note below)
-├── files/                Downloadable assets, e.g. the press kit PDF
-│                        linked from the Book section (not included in
-│                        this export)
-├── robots.txt
-├── sitemap.xml
-└── CNAME                GitHub Pages custom domain config
+index.html                      Home: hero, recent sets, releases, venues, radio, booking
+sets/index.html                 Live sets with full tracklists
+releases/<name>/index.html      One page per release
+about/index.html                Bio and press kit download
+404.html                        Error page (noindex)
+styles.css                      All styling
+fonts/                          Self-hosted Barlow, with its license
+images/                         WebP photos and covers, logo, link preview image
+videos/livevideoset1.mp4        Hero video (same file as champsentertainment.com)
+files/Champs_PressKit2027.pdf   Press kit
+files/press-kit-source.html     Press kit source, with its photos in files/press-kit/
+sitemap.xml, robots.txt, CNAME
 ```
 
-This site is unusually simple structurally: it's a **single page**
-(`index.html`) with anchor-linked sections (`#releases`, `#mixes`,
-`#book`, `#socials`, `#friends`) rather than separate pages per topic,
-plus a standalone 404 page. There's no per-page nav-editing problem
-like champsentertainment.com has, since there's only the one page.
+## Preview
 
-## Design system (`styles.css`)
+Links start at the site root, so use a local server instead of opening the
+files directly:
 
-This site already has a more developed visual system than
-champsentertainment.com currently does, and is being used as the
-starting point for that site's upcoming redesign (see that repo's
-README). Worth understanding if you're touching either site:
+```
+python -m http.server 8000
+```
 
-- **Colors** are real CSS custom properties on `:root`: `--bg`,
-  `--bg-raised`, `--gold`, `--gold-bright`, `--ink`, `--ink-dim`,
-  `--line`. Change the palette in one place, not by hunting for hex
-  codes.
-- **Typography is a deliberate three-font pairing**, not one font doing
-  every job:
-  - `Archivo Black` — the brand mark and big display headlines (hero
-    `<h1>`, section `<h2>`, the 404 page's "404")
-  - `Oswald` — nav links, buttons, card tags, the "eyebrow" labels
-    above section headings, uppercase/letter-spaced UI text generally
-  - `Inter` — body copy
-- **`.section`** is the repeating page-section wrapper: max-width,
-  consistent padding, a top border to separate sections.
-- **`.eyebrow` + `<h2>`** is the small-caps label + big headline pattern
-  used above every section ("// Latest" → "Releases", etc).
-- **`.card` / `.grid` / `.grid-2` / `.grid-3`** is the reusable card-grid
-  system used for Mixes, Book, and Friends. `.card-small` is a
-  lower-padding variant (used in Friends). This is the component most
-  worth reusing/adapting for champsentertainment.com's redesign.
-- **`.feature-card`** is a distinct, larger side-by-side layout (art +
-  copy) used specifically for Releases — not the same as `.card`.
-- **`.btn-solid` / `.btn-outline`** are the two button treatments.
-- The ticker (`.ticker`), the animated EQ bars (`.eq`), and the hero's
-  radial gradient are the site's signature "alive" details — small
-  motion touches that make the page feel less static without being
-  heavy.
-- Responsive behavior collapses all grid variants to a single column
-  at `max-width: 800px`, and the feature-card layout stacks at
-  `max-width: 640px`.
+## Updating
 
-## Note on this export
+- **Header and footer** are repeated in every HTML file. Change all of them.
+- **New set:** copy an `<article class="set">` in `sets/index.html`, give it a
+  new `id`, and swap it into the sets listed on the home page.
+- **New release:** copy a folder in `releases/`, change the title,
+  description, canonical, `og:` tags and structured data, then add it to the
+  home page and `sitemap.xml`.
+- **Press kit:** edit `files/press-kit-source.html`, open it through the local
+  server, and print to PDF (Letter, no margins, background graphics on).
+- **Photos:** export 1600px and 800px WebP versions. Keep the photographer's
+  mark visible. Current photos are by Jeremy Bosick, credited in the footer.
+- **Venues:** the "As Heard At" list is on the home page. The press kit has its
+  own, longer list.
+- Update `<lastmod>` in `sitemap.xml` when a page changes.
 
-This copy of the repo was exported without `videos/`, `files/`, and
-`.git` to keep the archive small. The `index.html` and `styles.css`
-references to files in those folders (the hero background video, the
-press kit PDF) are accurate to the live site, just not included here.
+## Writing style
 
-## SEO conventions
+- Title Case for headings, buttons, menu items and standalone links. Small
+  words (a, and, at, of, on, the, to) stay lowercase unless they come first or
+  the phrase is short, like "As Heard At".
+- Sentence case for body text and links inside a sentence.
+- Champs has been at it since 2019. MSYH.FM and Ibiza Stardust Radio are past
+  residencies.
 
-Same conventions as champsentertainment.com: unique title/description,
-single `<h1>`, `noindex` on the 404 page, `sitemap.xml` kept in sync
-manually, `robots.txt` allows crawling and points to the sitemap.
+## Design
 
-## Redesign plans for this site
+- Gold `#d8bb1b` on near-black, with white text. Colors are variables at the
+  top of `styles.css`.
+- Headings use Barlow Condensed, bold and slanted to match the CHAMPS logo.
+  Everything else is Barlow.
+- Large real photos carry the page. No card grids, pill buttons or small
+  labels above headings.
 
-Small, and lower priority than the champsentertainment.com redesign —
-see that repo's README for the full two-site plan and reasoning. The
-pieces that land here:
+## To Do
 
-- [ ] **Replace the "Friends" section.** It currently showcases the EDC
-      Discord community (server invite, the monthly livestream show,
-      the VOD archive) — off-brand now that this page is purely the
-      Champs artist brand rather than a general electronic-music-
-      community hub. Replacing with two new sections:
-  - **"Recent Sets"** — a recap feed of notable past gigs (photo + one
-    line + video link), can cross-link to relevant
-    champsentertainment.com blog posts covering the same event.
-  - **"As Heard At"** — a compact credibility strip naming venues/events
-    played.
-- [ ] **Footer copy fix.** Currently reads "Reviews, Bookings & Press."
-      Once champsentertainment.com's press kit page is gone (redirects
-      straight to the PDF instead), that link no longer needs to imply
-      it hosts "Press" — this site's own Book section already links
-      directly to the press kit PDF. New text: **"Reviews & Bookings."**
-
-Both of these are things to pick up *after* the champsentertainment.com
-work is done — that's the priority right now.
+- [ ] Set up Google Search Console and submit `sitemap.xml`
+- [ ] Link champsdj.com from every social and music profile
+- [ ] Clean up unused originals in `images/` (`TOTALITY2.png`,
+      `DoYouRemember-AA.png`, `Champs_CDJ.jpg`, `Champs_Furnace_Crowd_Pink.jpg`)
