@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs every test before a push. A failed test stops the push.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Push stopped: commit or stash these changes first, so the tests check exactly what goes live."
+  git status --short
+  exit 1
+fi
+exec npm test

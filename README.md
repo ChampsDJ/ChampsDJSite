@@ -6,7 +6,7 @@ events live on [champsentertainment.com](https://www.champsentertainment.com/),
 so leave wedding search terms to that site.
 
 Plain HTML and CSS with a few lines of JavaScript for the hero video. No
-build step. Hosted on GitHub Pages (see `CNAME`).
+build step; Node is only needed to run the tests. Hosted on GitHub Pages (see `CNAME`).
 
 ## Structure
 
@@ -17,12 +17,15 @@ releases/<name>/index.html      One page per release
 about/index.html                Bio and press kit download
 404.html                        Error page (noindex)
 styles.css                      All styling
+hero.js                         Plays and pauses the hero video
 fonts/                          Self-hosted Barlow, with its license
 images/                         WebP photos and covers, logo, link preview image
 videos/livevideoset1.mp4        Hero video (same file as champsentertainment.com)
 files/Champs_PressKit2027.pdf   Press kit
 files/press-kit-source.html     Press kit source, with its photos in files/press-kit/
 sitemap.xml, robots.txt, CNAME
+tests/                          Tests, secret scanner and a small local server
+.githooks/, .github/            Run the checks on commit, on push and every day
 ```
 
 ## Preview
@@ -31,8 +34,37 @@ Links start at the site root, so use a local server instead of opening the
 files directly:
 
 ```
-python -m http.server 8000
+npm start        # http://127.0.0.1:8000
 ```
+
+## Tests
+
+Needs [Node](https://nodejs.org) 24 and Chrome. Run `npm install` once. It also
+turns on the commit and push checks.
+
+```
+npm test             # secrets, HTML and browser tests
+npm run test:live    # compares champsdj.com with this repo
+```
+
+- **On commit:** stops if a key, password, token or archive is being added.
+- **On push:** runs every test. A failure stops the push.
+- **On GitHub:** runs everything again on each push, and checks every day that
+  the live site, domain and certificate have not been changed.
+
+The browser tests click every link, tracklist and button on desktop and phone
+sizes, and check accessibility, layout and links to other sites.
+
+## Security
+
+- No keys, passwords or forms belong in this repo. Everything in it is public,
+  including its history. A key that was ever pushed must be replaced, not just
+  deleted.
+- Each page starts with a Content Security Policy that blocks code, styles and
+  frames that are not on the list. Use classes in `styles.css` instead of
+  `style="..."`, and put scripts in their own file.
+- A new outside site to link to, or a new script, must be added to
+  `tests/security.spec.js` first.
 
 ## Updating
 

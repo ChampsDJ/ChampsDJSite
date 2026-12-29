@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stops a commit that contains a key, password or token.
+exec node tests/secrets.js --staged

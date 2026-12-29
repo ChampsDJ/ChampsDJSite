@@ -2,6 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://w.soundcloud.com; base-uri 'none'; form-action 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Champs | Pittsburgh DJ &amp; Producer: House, Techno, DnB</title>
 		<meta name="description" content="Champs is a Pittsburgh DJ and producer playing house, techno, trance and drum &amp; bass. Hear live sets and original releases, or book a set.">
@@ -127,7 +128,7 @@
 						</ul>
 						<p class="more"><a href="/sets/">All Sets and Tracklists</a></p>
 					</div>
-					<iframe title="Champs Live Sets playlist on SoundCloud" height="560" loading="lazy" style="width:100%;border:0" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1958760285&amp;color=%23d8bb1b&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false"></iframe>
+					<iframe title="Champs Live Sets playlist on SoundCloud" height="560" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1958760285&amp;color=%23d8bb1b&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false"></iframe>
 				</div>
 			</section>
 
@@ -159,7 +160,7 @@
 				<p>Also at The Last Panda Claws, CLUB A.M., Pittsburgh VegFair, Pittsburgh Open Decks, FURNACE, FEVER and Techno Harbor.</p>
 			</section>
 
-			<section class="section split" style="padding-top:0">
+			<section class="section split flush">
 				<h2>Radio and Mix Series</h2>
 				<ul class="links">
 					<li><a href="https://soundcloud.com/champsdj/sets/msyh-fm-resident-mixes">The Frequency Drift</a><span>Drum &amp; bass mixes from his residency on MSYH.FM, Pittsburgh</span></li>
@@ -193,18 +194,7 @@
 				</blockquote>
 			</section>
 
-			<script>
-				// Plays the hero video unless the visitor prefers reduced motion
-				(function () {
-					var video = document.getElementById('hero-video');
-					var button = document.getElementById('video-toggle');
-					function label() { button.textContent = video.paused ? 'Play Video' : 'Pause Video'; }
-					video.addEventListener('play', label);
-					video.addEventListener('pause', label);
-					button.addEventListener('click', function () { video.paused ? video.play() : video.pause(); });
-					if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(label);
-				})();
-			</script>
+			<script src="/hero.js"></script>
 		</main>
 
 		<footer class="site-footer">

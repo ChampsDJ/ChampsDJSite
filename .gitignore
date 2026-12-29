@@ -1,0 +1,14 @@
+node_modules/
+test-results/
+playwright-report/
+
+# Never commit these: keys, passwords and archives
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+*.7z
+*.rar
